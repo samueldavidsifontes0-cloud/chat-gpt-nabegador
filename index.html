@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arepita ProMax</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #000;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    background-color: #222;
+}
+
+header input {
+    width: 60%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+}
+
+header button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #61dafb;
+    color: #000;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    font-weight: bold;
+}
+
+header button:hover {
+    background-color: #21a1f1;
+}
+
+iframe {
+    width: 100%;
+    height: calc(100vh - 60px);
+    border: none;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <input type="text" id="url" placeholder="Arepita ProMax">
+    <button onclick="ir()">Ir</button>
+</header>
+
+<iframe id="ventana" src="about:blank"></iframe>
+
+<script>
+// Función para cargar páginas en el iframe
+function ir() {
+    let url = document.getElementById('url').value.trim();
+    if (!url) return;
+
+    // Si empieza con http, cargar directamente
+    if (url.startsWith('http')) {
+        document.getElementById('ventana').src = url;
+    } else {
+        // Si no, cargar como página local (solo ejemplo)
+        document.getElementById('ventana').srcdoc = `
+            <html>
+            <body style="background:black;color:white;font-family:Arial;text-align:center;">
+            <h1>${url}</h1>
+            <p>¡Esta es tu página dentro de Arepita ProMax!</p>
+            </body>
+            </html>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
